@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel Visual V4</title>
+<style>
+body{
+    background:#0d1117;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+    color:white;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.panel{
+    background:#161b22;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 25px #00ff88;
+    text-align:center;
+    width:320px;
+    transition:0.4s;
+}
+
+.dex-mode{
+    background:#1e1e1e;
+}
+
+.dex-mode .panel{
+    width:600px;
+    border-radius:8px;
+    box-shadow:0 0 40px #00ff88;
+}
+
+button, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+button.active{
+    background:#00ff88;
+    color:black;
+    box-shadow:0 0 15px #00ff88;
+}
+
+.status{
+    margin-top:15px;
+    font-size:14px;
+    min-height:20px;
+}
+
+/* Ripple */
+.ripple{
+    position:absolute;
+    border-radius:50%;
+    transform:scale(0);
+    animation:ripple 0.6s linear;
+    background:rgba(255,255,255,0.6);
+}
+
+@keyframes ripple{
+    to{
+        transform:scale(4);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>Executor Visual X</h2>
+
+    <button id="injectBtn">INJETAR</button>
+    <button id="botBtn">DESCOBRIR NÚMERO DO BOT</button>
+    <button id="decoBtn">ATIVAR DECO</button>
+    <button id="dexBtn">ATIVAR MODO DeX</button>
+
+    <select id="modeloSelect">
+        <option value="">Escolher modelo do celular</option>
+        <option>Samsung S23</option>
+        <option>Samsung S20 FE</option>
+        <option>iPhone 15</option>
+        <option>iPhone 17</option>
+        <option>Xiaomi 13</option>
+        <option>Motorola Edge</option>
+    </select>
+
+    <button id="closeBtn">FECHAR APP</button>
+
+    <div class="status" id="statusText"></div>
+</div>
+
+<script>
+
+let status = document.getElementById("statusText");
+let body = document.body;
+
+function toggleBotao(botao, msgOn, msgOff){
+    if(botao.classList.contains("active")){
+        botao.classList.remove("active");
+        status.innerText = msgOff;
+    } else {
+        botao.classList.add("active");
+        status.innerText = msgOn;
+    }
+}
+
+/* Inject com ripple */
+document.getElementById("injectBtn").onclick = function(e){
+    let circle = document.createElement("span");
+    circle.classList.add("ripple");
+    circle.style.left = e.offsetX + "px";
+    circle.style.top = e.offsetY + "px";
+    this.appendChild(circle);
+    setTimeout(()=> circle.remove(),600);
+
+    toggleBotao(this,
+        "Injetado com sucesso.",
+        "Injeção desativada."
+    );
+}
+
+/* Outros botões */
+document.getElementById("botBtn").onclick = function(){
+    toggleBotao(this,
+        "Número do bot: 84721",
+        "Consulta de bot desativada."
+    );
+}
+
+document.getElementById("decoBtn").onclick = function(){
+    toggleBotao(this,
+        "Deco ativada no dispositivo.",
+        "Deco desativada."
+    );
+}
+
+/* Modo DeX */
+document.getElementById("dexBtn").onclick = function(){
+    toggleBotao(this,
+        "Modo DeX ativado.",
+        "Modo DeX desativado."
+    );
+
+    body.classList.toggle("dex-mode");
+}
+
+/* Modelo */
+document.getElementById("modeloSelect").onchange = function(){
+    if(this.value !== ""){
+        status.innerText = "Modelo selecionado: " + this.value + " (Rejeitado)";
+    }
+}
+
+/* Fechar */
+document.getElementById("closeBtn").onclick = function(){
+    alert("Não é possível fechar o app.");
+}
+
+</script>
+
+</body>
+</html>
